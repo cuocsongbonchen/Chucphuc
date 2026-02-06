@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinhDang</title>
+    <link rel="icon" href="icon.jpg">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradient 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .card {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            width: 380px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff758f;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #ff4d6d;
+        }
+
+        .result {
+            margin-top: 25px;
+            color: white;
+            font-size: 18px;
+            min-height: 60px;
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            color: pink;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 480px) {
+            .card {
+                width: 90%;
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            input {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            button {
+                width: 100%;
+                font-size: 15px;
+                padding: 12px;
+            }
+
+            .result {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Nhập tên</h1>
+        <input type="text" id="name" placeholder="Nhập tên của bạn...">
+        <button onclick="chuc()">Let go</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function chuc() {
+            const name = document.getElementById("name").value.trim();
+            const result = document.getElementById("result");
+
+            if (!name) {
+                result.innerHTML = "Bạn chưa nhập tên kìa ";
+                return;
+            }
+
+            const hour = new Date().getHours();
+            let greeting = "";
+
+            if (hour >= 1 && hour < 10) greeting = "Chúc buổi sáng tốt lành";
+            else if (hour >= 10 && hour < 13) greeting = "Chúc buổi trưa vui vẻ";
+            else greeting = "Chúc buổi tối an lành";
+
+            const text = `🌈 ${greeting}, ${name}! 
+Chúc bạn một ngày mới vui vẻ, ngập tràn niềm vui và năng lượng tích cực `;
+
+            typeEffect(result, text);
+        }
+
+        // Typing effect
+        function typeEffect(el, text) {
+            el.innerHTML = "";
+            let i = 0;
+            const timer = setInterval(() => {
+                el.innerHTML += text.charAt(i);
+                i++;
+                if (i >= text.length) clearInterval(timer);
+            }, 40);
+        }
+
+        // Hearts rain
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "🕧";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    </script>
+
+</body>
+
+</html>
